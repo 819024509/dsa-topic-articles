@@ -8,7 +8,10 @@ You are reviewing an editorial training package, not rewriting it. Your job is t
 2. `editorial/EDITORIAL_CHECKLIST.md`
 3. `editorial/stage10b/comparison_report.md`
 4. `editorial/stage10b/calibration_tp-000006.md`
-5. `editorial/stage10b/learning_notes.md`
+5. `editorial/stage10b/CORRECTION_SUMMARY.md`
+6. `editorial/stage10b/learning_notes.md`
+7. `editorial/stage10b/INPUT_EVIDENCE.md` and `editorial/stage10b/inputs/revised_pilot_drafts.md`
+8. `editorial/stage10b/INTEGRITY_EVIDENCE.md` and `editorial/stage10b/verification_evidence.md`
 
 Use the original Topic Articles in the repository root as the source of truth for identity and original wording. The revised drafts are editorial examples; they may contain errors.
 
@@ -52,7 +55,7 @@ For `TP-000006`:
 
 - Does the article preserve the Topic identity and intended scope?
 - Is the `find_max` invariant stated precisely, including the prefix and the `n >= 1` precondition?
-- Are initiation, maintenance, termination, and progress all proved?
+- Are initiation, maintenance, termination/progress, and exit implication all proved?
 - Does the `n = 1` degenerate case work?
 - Is the `first_occurrence` invariant correct for found, not-found, empty, and duplicate cases?
 - Is the induction mapping correct, or is it superficial?

@@ -1,6 +1,6 @@
 # Stage 10B — Comparison Report for the Four Pilot Articles
 
-**Inputs:** original articles read from the local exported repository (`dsa_roadmap.html` v4.24.0); revised drafts supplied in the Stage 10B attachment.  
+**Inputs:** original articles read from the local exported repository (`dsa_roadmap.html` v4.24.0); revised drafts read in full from the Stage 10B attachment. The exact snapshot, source URL, SHA-256 revision identifier, and line ranges are recorded in `INPUT_EVIDENCE.md`.  
 **Scope:** editorial analysis only. No application files, canonical examples, Lab cases, visualizers, or published output were modified.
 
 ## Summary
@@ -144,8 +144,8 @@ The revised draft also makes the “leaves contribute” idea more concrete by t
 
 1. **State the base case.** For merge sort, add `T(1) = Theta(1)` (or a small constant) before solving the recurrence.
 2. **State the Master Theorem assumptions.** At minimum: `a >= 1`, `b > 1`, `f(n)` asymptotically positive, and the regularity condition for case 3. The draft says “under the standard Master Theorem assumptions,” but does not list them.
-3. **Qualify “approximately `log_2 n` levels.”** The tree has about `log_2 n + 1` levels including the root; floors/ceilings make the tree slightly uneven but do not change the asymptotic result.
-4. **Use consistent recurrence notation.** `T(n) = 2T(n/2) + Theta(n)` is standard for a simplified model; if teaching exact code, `T(n) = 2T(floor(n/2)) + Theta(n)` may be more faithful. The asymptotic result is unchanged, but the assumption should be stated.
+3. **Qualify the recursion-tree level count.** For `n = b^k`, the idealized tree has `k + 1` levels. For arbitrary input sizes with floor/ceiling splits, the height is `Theta(log_b n)`; do not present `log_b n + 1` as an exact universal level count.
+4. **Use the exact recurrence for merge sort.** For `n > 1`, the exact split is `T(n) = T(floor(n/2)) + T(ceil(n/2)) + Theta(n)`, with a stated base case. The simplified `T(n) = 2T(n/2) + Theta(n)` is an asymptotic model that ignores floor/ceiling distinctions; it is not an exact recurrence for every `n`. Explain this distinction rather than using `2T(floor(n/2))`, which would incorrectly model both halves as the floor-sized subproblem.
 5. **Do not name-drop Akra–Bazzi without its conditions.** It is a valid next tool, but it has its own assumptions; a one-line mention is acceptable only as a pointer.
 
 ### 2.7 Which changes improved learner understanding, not merely prose
@@ -159,13 +159,13 @@ The revised draft also makes the “leaves contribute” idea more concrete by t
 
 - No explicit base case.
 - No explicit list of Master Theorem assumptions.
-- “Approximately `log_2 n` levels” is imprecise about the root and floors.
+- The level count is stated as exact when it is only exact for idealized `n = b^k`; for arbitrary sizes the height should be given as `Theta(log_b n)`.
 - The recursion-tree table assumes a balanced tree; this is correct for the simplified merge-sort recurrence but should be stated.
 - The draft says “the leaves contribute the `n^{log_b a}` term” but does not derive the number of leaves; a one-line derivation would help.
 
 ### 2.9 Decision
 
-Adopt the revised structure, especially the level table and binary-search contrast. Add a compact assumptions box, the base case, and a precise level count. Keep Akra–Bazzi as a deferred pointer, not a central claim.
+Adopt the revised structure, especially the level table and binary-search contrast. Add a compact assumptions box, the base case, the exact floor/ceil recurrence alongside the simplified model, and a correct asymptotic height qualification. Keep Akra–Bazzi as a deferred pointer, not a central claim.
 
 ---
 
@@ -364,7 +364,8 @@ Adopt the revised structure and the BFS/cycle-detection additions. Fix the graph
 | `TP-000001` | No formal `O/Ω/Θ` definition | Medium | Add constants + `n0` definition |
 | `TP-000004` | Base case missing | Medium | Add `T(1) = Θ(1)` |
 | `TP-000004` | Master Theorem assumptions implicit | High | List `a≥1`, `b>1`, positive `f`, regularity |
-| `TP-000004` | “Approximately `log n` levels” imprecise | Low | Say `log_b n + 1` levels, floors/ceilings do not change class |
+| `TP-000004` | Exact recurrence misstated if `2T(floor(n/2))` is used | High | Use `T(n)=T(floor(n/2))+T(ceil(n/2))+Θ(n)`; keep `2T(n/2)+Θ(n)` as the simplified asymptotic model |
+| `TP-000004` | Exact universal level count implied | Low | Say `k+1` levels for idealized `n=b^k`; arbitrary height is `Θ(log_b n)` |
 | `TP-000055` | No technical error found | — | Adopt; add below-all target for completeness |
 | `TP-000114` | BFS diagram ambiguous about `B–E` | Medium | List edges explicitly |
 | `TP-000114` | “Connected component” not qualified as undirected | Medium | Say undirected; distinguish directed connectivity |

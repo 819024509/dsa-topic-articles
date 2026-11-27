@@ -17,7 +17,7 @@ I selected `TP-000006` because it is foundational and structurally different fro
 
 ## Learning objective and prerequisites
 
-**Objective:** After reading, the learner can state a loop invariant, prove initiation, maintenance, termination, and progress for a simple loop, and explain why the same schema is mathematical induction.
+**Objective:** After reading, the learner can state a loop invariant, prove initiation, maintenance, termination/progress, and exit implication for a simple loop, and explain why the logical part of the proof is mathematical induction.
 
 **Prerequisites:** Basic Python variables, lists, loops, functions, and the idea of a precondition. Mathematical induction is introduced here; it is not assumed as prior knowledge.
 
@@ -118,10 +118,12 @@ The proof has four obligations:
 
 1. **Initiation:** the invariant holds before the first iteration.
 2. **Maintenance:** if it holds at the start of an iteration, one iteration preserves it.
-3. **Termination:** the loop ends.
+3. **Termination/progress:** a decreasing measure or finite iterator proves that the loop reaches its exit.
 4. **Exit implication:** when the loop ends, the invariant plus the exit condition implies the postcondition.
 
-Initiation and maintenance establish **partial correctness**: if the loop terminates, the result is correct. Termination establishes **total correctness**. They are separate claims, and both are needed when the article promises a correct algorithm.
+Initiation and maintenance establish **partial correctness**: if the loop terminates, the result is correct. Termination/progress establishes that the loop actually terminates; together with exit implication, it gives **total correctness**. These are separate claims, and all are needed when the article promises a correct algorithm.
+
+Mathematical induction proves a predicate for every finite `k` in its range. It does not by itself prove that program execution reaches the exit. The induction argument and the progress argument therefore answer different questions.
 
 ## 3. A complete proof for `find_max`
 
@@ -168,9 +170,13 @@ best = \max(nums[0:i+1])
 
 The for-loop then advances `i` to `i + 1`, which is exactly the invariant for the next iteration.
 
-### Termination
+### Termination/progress
 
-`range(1, n)` is finite and `i` increases by one each iteration. When the loop ends, `i = n`. By the invariant:
+`range(1, n)` is finite and `i` increases by one each iteration. The measure `n - i` decreases by one and is bounded below by zero, so the loop reaches its exit. For a `for` loop over a finite range this progress is immediate; for a `while` loop it must be proved.
+
+### Exit implication
+
+When the loop ends, `i = n`. By the invariant:
 
 \[
 best = \max(nums[0:n]) = \max(nums)
@@ -180,15 +186,11 @@ which is the postcondition.
 
 For `n = 1`, the loop body never runs. At `i = 1 = n`, `best = nums[0] = max(nums[0:1])`, so the same argument still applies.
 
-### Progress
-
-The measure `n - i` decreases by one on every iteration and is bounded below by zero, so the loop terminates. For a `for` loop over a finite range this progress is immediate; for a `while` loop it must be proved.
-
 ### Complexity
 
 The loop performs one comparison per element after the first, so the running time is `Theta(n)`. It stores `best`, `i`, and a few temporaries, so auxiliary space is `Theta(1)`, excluding the input list. The proof of correctness does not by itself establish these bounds; they are separate claims about the implementation.
 
-## 4. Induction is the same proof schema
+## 4. Induction is the logical schema; progress is separate
 
 The `find_max` proof is mathematical induction over the number of processed elements.
 
@@ -208,10 +210,10 @@ The loop-invariant version and the induction version are the same argument with 
 |---|---|
 | Initiation | Base case |
 | Maintenance | Inductive step |
-| Invariant at exit | Conclusion at `n` |
-| Termination/progress | The induction covers only finite `n`; the loop must reach it |
+| Exit implication (invariant + exit condition) | Conclusion at `n` |
+| Termination/progress | Not supplied by induction; prove separately |
 
-This is why a loop invariant is often described as “induction over the iterations.” The description is accurate, but it is useful only if the base case and inductive step are actually written.
+This is why a loop invariant is often described as “induction over the iterations.” The description is accurate for the logical chain from base case to conclusion, but it is incomplete as a correctness proof: induction establishes `P(n)` for every finite `n` in range, not that the program actually reaches `n`. Progress/termination remains an operational obligation.
 
 ## 5. A while-loop example with early exit
 
@@ -237,9 +239,11 @@ def first_occurrence(nums, target):
 
 Suppose the invariant holds and the loop condition is true. Then `i < len(nums)` and `nums[i] != target`. The prefix `nums[0:i]` contains no target, and the current element is not the target, so `nums[0:i+1]` contains no target. After `i += 1`, the invariant holds for the new index.
 
-### Termination and exit
+### Termination/progress
 
 `i` increases by one each iteration and is bounded above by `len(nums)`, so the loop terminates.
+
+### Exit implication
 
 - If it stops because `i == len(nums)`, the invariant says no target occurs in `nums[0:n]`; the function returns `-1`.
 - If it stops because `nums[i] == target`, the invariant says no earlier index contains the target; the function returns the first occurrence.
@@ -255,6 +259,18 @@ For `nums = [4, 7, 7, 9]` and `target = 7`:
 
 The function returns `1`, the first occurrence. For `target = 5`, `i` reaches `4`, the prefix is the whole list with no `5`, and the function returns `-1`.
 
+### Test cases
+
+| Case | `nums` | `target` | Expected | Observed |
+|---|---|---|---:|---:|
+| Empty list | `[]` | `5` | `-1` | `-1` |
+| First-position match | `[7, 7, 9]` | `7` | `0` | `0` |
+| Duplicate match | `[4, 7, 7, 9]` | `7` | `1` | `1` |
+| Missing target | `[4, 7, 7, 9]` | `5` | `-1` | `-1` |
+| Last-position match | `[4, 9, 8, 7]` | `7` | `3` | `3` |
+
+All five cases were executed against the implementation above; the command and full output are recorded in `verification_evidence.md`.
+
 This example shows that the invariant must match the actual exit conditions. A generic statement such as “the answer is somewhere ahead” would not distinguish the found case from the exhausted case.
 
 ## 6. A reusable proof template
@@ -263,16 +279,16 @@ For a loop with precondition `P`, invariant `I`, and postcondition `Q`:
 
 1. **State the invariant in terms of the variables that change.** Use a prefix, a range, a frontier, or a processed set.
 2. **Prove initiation.** Show that the initialization establishes `I` before the first test.
-3. **Assume and preserve.** At the top of an arbitrary iteration, assume `I` and the guard. Show that every branch re-establishes `I` after the body.
-4. **Prove progress.** Identify a measure that strictly decreases and is bounded below, or a finite iterator that advances.
-5. **Connect exit to the postcondition.** Use `I` and the negation of the guard to imply `Q`.
+3. **Prove maintenance.** At the top of an arbitrary iteration, assume `I` and the guard. Show that every branch re-establishes `I` after the body.
+4. **Prove termination/progress.** Identify a measure that strictly decreases and is bounded below, or a finite iterator that advances.
+5. **Prove exit implication.** Use `I` and the negation of the guard to imply `Q`.
 6. **Check the degenerate case.** Does the loop body run zero times? The invariant must still imply the postcondition.
 
 A compact way to write the proof is:
 
 > Initialization establishes `I`. If `I` holds and the guard is true, each branch preserves `I`; therefore `I` holds before every iteration. The variant decreases, so the loop terminates. At exit, `I` and the negated guard imply `Q`.
 
-That paragraph is only a summary. The actual proof must still name the invariant and show the branch calculations.
+That paragraph is only a summary. The actual proof must still name the invariant and show the branch calculations. Induction over the iteration count proves the logical chain; it does not replace the separate progress argument.
 
 ## 7. Where correctness arguments break
 
@@ -292,7 +308,7 @@ This is false at initiation for most inputs. A false invariant cannot be maintai
 
 Invariant: “`i` is a valid index.”
 
-A loop that never changes `i` can preserve this forever. The invariant is true, but the algorithm does not terminate. Progress is a separate obligation.
+A loop that never changes `i` can preserve this forever. The invariant is true, but the algorithm does not terminate. Termination/progress is a separate obligation.
 
 ### Off-by-one language
 
@@ -333,7 +349,7 @@ The proof also uses a unit-cost model for comparisons and assignments. Python’
 
 - The `find_max` invariant and proof are standard and internally consistent for non-empty lists.
 - The `first_occurrence` invariant correctly handles found and exhausted cases.
-- Initiation/maintenance/termination/progress are the standard obligations for partial and total correctness.
+- Initiation, maintenance, termination/progress, and exit implication are the standard obligations for partial and total correctness; induction alone does not prove termination.
 - The induction mapping is the standard relationship between loop invariants and induction over iterations.
 - `Theta(n)` time and `Theta(1)` auxiliary space for `find_max` under the unit-cost model.
 
