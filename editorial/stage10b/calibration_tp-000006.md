@@ -121,7 +121,7 @@ The proof has four obligations:
 3. **Termination/progress:** a decreasing measure or finite iterator proves that the loop reaches its exit.
 4. **Exit implication:** when the loop ends, the invariant plus the exit condition implies the postcondition.
 
-Initiation and maintenance establish **partial correctness**: if the loop terminates, the result is correct. Termination/progress establishes that the loop actually terminates; together with exit implication, it gives **total correctness**. These are separate claims, and all are needed when the article promises a correct algorithm.
+Initiation, maintenance, and exit implication establish **partial correctness**: if the loop reaches its exit, the result satisfies the postcondition. Termination/progress establishes that the loop actually reaches its exit. Partial correctness plus termination gives **total correctness**. Initiation and maintenance alone do not establish partial correctness, because they do not connect the invariant to the postcondition. Termination/progress and exit implication alone do not establish total correctness, because they do not establish the invariant at entry or its preservation.
 
 Mathematical induction proves a predicate for every finite `k` in its range. It does not by itself prove that program execution reaches the exit. The induction argument and the progress argument therefore answer different questions.
 
@@ -172,7 +172,7 @@ The for-loop then advances `i` to `i + 1`, which is exactly the invariant for th
 
 ### Termination/progress
 
-`range(1, n)` is finite and `i` increases by one each iteration. The measure `n - i` decreases by one and is bounded below by zero, so the loop reaches its exit. For a `for` loop over a finite range this progress is immediate; for a `while` loop it must be proved.
+`range(1, n)` is finite and `i` increases by one each iteration. The measure `n - i` decreases by one and is bounded below by zero, so the loop reaches its exit. For a `for` loop over a finite range this progress is immediate; for a `while` loop it must be proved. This argument establishes only that the loop exits. It does not by itself prove that `best` is the maximum; that is the exit implication.
 
 ### Exit implication
 
@@ -183,6 +183,8 @@ best = \max(nums[0:n]) = \max(nums)
 \]
 
 which is the postcondition.
+
+Combined with termination/progress, this establishes total correctness. The termination argument proves only that the loop exits; it does not prove the returned value.
 
 For `n = 1`, the loop body never runs. At `i = 1 = n`, `best = nums[0] = max(nums[0:1])`, so the same argument still applies.
 
@@ -213,6 +215,8 @@ The loop-invariant version and the induction version are the same argument with 
 | Exit implication (invariant + exit condition) | Conclusion at `n` |
 | Termination/progress | Not supplied by induction; prove separately |
 
+In obligation terms, initiation, maintenance, and exit implication establish partial correctness. Termination/progress is the separate termination premise; partial correctness plus termination gives total correctness.
+
 This is why a loop invariant is often described as “induction over the iterations.” The description is accurate for the logical chain from base case to conclusion, but it is incomplete as a correctness proof: induction establishes `P(n)` for every finite `n` in range, not that the program actually reaches `n`. Progress/termination remains an operational obligation.
 
 ## 5. A while-loop example with early exit
@@ -241,12 +245,14 @@ Suppose the invariant holds and the loop condition is true. Then `i < len(nums)`
 
 ### Termination/progress
 
-`i` increases by one each iteration and is bounded above by `len(nums)`, so the loop terminates.
+`i` increases by one each iteration and is bounded above by `len(nums)`, so the loop terminates. This argument establishes only that the loop exits; it does not by itself prove which value is returned.
 
 ### Exit implication
 
-- If it stops because `i == len(nums)`, the invariant says no target occurs in `nums[0:n]`; the function returns `-1`.
-- If it stops because `nums[i] == target`, the invariant says no earlier index contains the target; the function returns the first occurrence.
+There are two possible exits:
+
+1. **Target found.** If the loop stops because `nums[i] == target`, the invariant says no earlier index contains the target; the function returns `i`, the first occurrence.
+2. **Search exhausted.** If the loop stops because `i == len(nums)`, the invariant says no target occurs in `nums[0:n]`; the function returns `-1`.
 
 ### Trace
 
@@ -283,6 +289,8 @@ For a loop with precondition `P`, invariant `I`, and postcondition `Q`:
 4. **Prove termination/progress.** Identify a measure that strictly decreases and is bounded below, or a finite iterator that advances.
 5. **Prove exit implication.** Use `I` and the negation of the guard to imply `Q`.
 6. **Check the degenerate case.** Does the loop body run zero times? The invariant must still imply the postcondition.
+
+Steps 2, 3, and 5 establish partial correctness. Step 4 establishes termination. Partial correctness plus termination gives total correctness. Do not present steps 2 and 3 alone as a partial-correctness proof, and do not present steps 4 and 5 alone as a total-correctness proof.
 
 A compact way to write the proof is:
 

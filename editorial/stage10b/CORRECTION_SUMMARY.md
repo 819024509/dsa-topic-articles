@@ -1,6 +1,6 @@
 # Stage 10B — Correction Summary
 
-**Basis:** independent review corrections received 2026-11-27. This is a targeted correction round, not a new editorial rewrite.  
+**Basis:** independent review corrections and the final proof-standard consistency review, both received 2026-11-27. This is a targeted correction round, not a new editorial rewrite.  
 **Scope:** editorial files only. No application source, canonical example, Lab case, visualizer, curriculum identity, storage code, or published output was changed.
 
 ## Changes made
@@ -40,10 +40,11 @@ The three documents now use the same four obligations:
 
 The explanation is consistent:
 
-- progress establishes that the loop terminates;
-- the invariant plus the exit condition establishes the postcondition;
-- initiation plus maintenance gives partial correctness;
-- termination/progress plus exit implication gives total correctness.
+- initiation, maintenance, and exit implication establish partial correctness;
+- termination/progress establishes that the loop actually exits;
+- partial correctness plus termination gives total correctness.
+
+Initiation and maintenance alone do not establish partial correctness. Termination/progress and exit implication alone do not establish total correctness.
 
 ### 4. Induction explanation
 
@@ -55,6 +56,18 @@ The documents now distinguish mathematical induction from operational terminatio
 - induction does not prove that program execution reaches the exit;
 - progress/termination is a separate program obligation;
 - the `find_max` and `first_occurrence` proofs label this distinction explicitly.
+
+### 4a. Final proof-standard consistency fix
+
+**Files:** `editorial/EDITORIAL_PLAYBOOK.md`, `editorial/EDITORIAL_CHECKLIST.md`, `editorial/stage10b/calibration_tp-000006.md`, `editorial/stage10b/CORRECTION_SUMMARY.md`.
+
+The final review found that the documents still stated the partial/total relationship incorrectly: they claimed initiation plus maintenance alone established partial correctness, and termination/progress plus exit implication alone established total correctness. Both claims were wrong. The corrected relationship is now:
+
+- initiation + maintenance + exit implication = partial correctness;
+- termination/progress = termination;
+- partial correctness + termination = total correctness.
+
+The `find_max` termination paragraph now says explicitly that it proves only loop exit, not the returned maximum. The `first_occurrence` exit implication now has two explicit cases: target found and search exhausted. The reusable template now states which steps support partial correctness and which support termination. A full consistency search and source excerpts are in `FINAL_PROOF_STANDARD_REPORT.md`.
 
 ### 5. Calibration test evidence
 
