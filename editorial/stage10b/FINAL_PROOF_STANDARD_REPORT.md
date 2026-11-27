@@ -68,7 +68,13 @@ The reusable template now states which steps support which claim:
 
 ### `CORRECTION_SUMMARY.md`
 
-The earlier record’s incorrect relationship was replaced with the same correct relationship, and a final consistency section now records the actual fix and the search evidence.
+The earlier record’s incorrect relationship was replaced with the same correct relationship:
+
+> initiation, maintenance, and exit implication establish partial correctness;  
+> termination/progress establishes that the loop actually exits;  
+> partial correctness plus termination gives total correctness.
+
+A final consistency section then records the actual fix: the earlier documents had claimed that initiation plus maintenance alone established partial correctness, and that termination/progress plus exit implication alone established total correctness; both claims were wrong. It also points to this report for the full search and source excerpts.
 
 ## 3. Why the relationship is now mathematically consistent
 
