@@ -133,7 +133,7 @@ This is a default, not a cage. A short concept article may combine steps 2–4; 
 A section should correspond to a **new mental model**, a **new decision boundary**, or a **new proof obligation**. Do not create a section merely to hold a table or a paragraph.
 
 - One section if the article is a single idea with one worked example.
-- Several sections if the learner must distinguish multiple contracts (`lower` vs `upper`), multiple representations (adjacency list vs matrix), or multiple proof stages (initiation, maintenance, termination).
+- Several sections if the learner must distinguish multiple contracts (`lower` vs `upper`), multiple representations (adjacency list vs matrix), or multiple proof stages (initiation, maintenance, termination/progress, exit implication).
 - If two sections cannot be summarized by different “after this section, the learner can…” statements, they probably belong together.
 
 ### A.4 Prerequisites and forward references
@@ -185,15 +185,20 @@ Stronger: “The queue processes vertices in nondecreasing distance, and every e
 
 ### B.4 Invariants and correctness
 
-When correctness matters, include:
+When correctness matters, define:
 
 - **Precondition:** what the input must satisfy.
 - **Postcondition:** what the result promises.
 - **Invariant:** what remains true before and after each iteration.
-- **Initiation:** why the invariant holds before the first iteration.
-- **Maintenance:** why one iteration preserves it.
-- **Termination:** why the loop ends and why the invariant plus exit condition implies the postcondition.
-- **Progress:** a decreasing measure or finite iterator that proves termination.
+
+The proof has four obligations:
+
+1. **Initiation:** why the invariant holds before the first iteration.
+2. **Maintenance:** why one iteration preserves it.
+3. **Termination/progress:** identify a decreasing measure or finite iterator and prove the loop reaches its exit. Progress establishes termination; it is not established by induction over the predicate alone.
+4. **Exit implication:** why the invariant plus the negated loop condition implies the postcondition.
+
+Initiation and maintenance establish **partial correctness**. Termination/progress establishes that the loop actually terminates; together they give **total correctness**. Mathematical induction proves a predicate for every finite `k` in its range, but it does not by itself prove that program execution reaches the exit. Keep the logical claim and the operational claim distinct.
 
 If one obligation is omitted, say so explicitly rather than implying a complete proof.
 
@@ -254,8 +259,8 @@ When a pair is central to the Topic, give it a dedicated contrast, not a parenth
 
 ### C.5 Proof discipline
 
-- For induction, state the predicate, base case, and inductive step.
-- For loop invariants, state initiation, maintenance, termination, and progress.
+- For loop invariants, state initiation, maintenance, termination/progress, and exit implication. Progress proves the loop terminates; the invariant plus the exit condition proves the postcondition.
+- For mathematical induction, state the predicate, base case, inductive step, and conclusion. Do not claim that induction by itself proves program termination.
 - For the Master Theorem, state the recurrence family, base case, and regularity condition where used.
 - For greedy algorithms, state the exchange argument; “it seems optimal” is not a proof.
 - For graph algorithms, state the graph class (simple/multigraph, directed/undirected) before using a parent or color rule.
@@ -383,3 +388,4 @@ Adapt by removing sections that do not carry a distinct learning move. Do not ad
 ## Revision log
 
 - **2026-11-27 — First calibration pass.** Created from the four pilot comparisons and the `TP-000006` calibration article. Added rules for title-as-contract, contrast teaching, explicit assumptions, and separation of proof from example.
+- **2026-11-27 — Independent review corrections.** Standardized the four proof obligations as initiation, maintenance, termination/progress, and exit implication; corrected the exact merge-sort recurrence and the recursion-tree height wording; separated mathematical induction from program termination; added evidence requirements for the revised drafts, code execution, and repository integrity.
