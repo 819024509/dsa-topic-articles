@@ -96,6 +96,9 @@ Use these to avoid a surface-level review:
 6. In `TP-000114`, remove the `B–E` edge; which queue trace entries become wrong?
 7. In `TP-000001`, replace `nums` with a generator or an empty list; which claims about length and indexing fail?
 8. In the playbook, find one rule that would force an unnecessary section if applied mechanically; say how to qualify it.
+9. In `TP-000004`, replace the exact `T(floor(n/2)) + T(ceil(n/2))` split with `2T(floor(n/2))`; explain which subproblem is misrepresented. Also test the level-count claim for a non-power-of-two `n`.
+10. In `TP-000006`, delete the termination/progress argument while keeping initiation, maintenance, and exit implication; state exactly what correctness claim is lost. Then delete the induction argument and state what remains unproved.
+11. Re-run the Python command in `verification_evidence.md` and compare the actual output, not the prose summary. Then compare the remote file SHA-256 with the local file named in the evidence.
 
 ## What not to do
 
