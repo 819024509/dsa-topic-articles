@@ -198,7 +198,7 @@ The proof has four obligations:
 3. **Termination/progress:** identify a decreasing measure or finite iterator and prove the loop reaches its exit. Progress establishes termination; it is not established by induction over the predicate alone.
 4. **Exit implication:** why the invariant plus the negated loop condition implies the postcondition.
 
-Initiation and maintenance establish **partial correctness**. Termination/progress establishes that the loop actually terminates; together they give **total correctness**. Mathematical induction proves a predicate for every finite `k` in its range, but it does not by itself prove that program execution reaches the exit. Keep the logical claim and the operational claim distinct.
+Initiation, maintenance, and exit implication establish **partial correctness**: if the loop reaches its exit, the postcondition holds. Termination/progress establishes that the loop actually reaches its exit. Partial correctness plus termination gives **total correctness**. Initiation and maintenance alone do not establish partial correctness, because they do not connect the invariant to the postcondition. Termination/progress and exit implication alone do not establish total correctness, because they do not establish the invariant at entry or its preservation. Mathematical induction proves a predicate for every finite `k` in its range, but it does not by itself prove that program execution reaches the exit. Keep the logical claim and the operational claim distinct.
 
 If one obligation is omitted, say so explicitly rather than implying a complete proof.
 
@@ -259,7 +259,7 @@ When a pair is central to the Topic, give it a dedicated contrast, not a parenth
 
 ### C.5 Proof discipline
 
-- For loop invariants, state initiation, maintenance, termination/progress, and exit implication. Progress proves the loop terminates; the invariant plus the exit condition proves the postcondition.
+- For loop invariants, state initiation, maintenance, termination/progress, and exit implication. Initiation, maintenance, and exit implication establish partial correctness; termination/progress establishes termination, and partial correctness plus termination gives total correctness.
 - For mathematical induction, state the predicate, base case, inductive step, and conclusion. Do not claim that induction by itself proves program termination.
 - For the Master Theorem, state the recurrence family, base case, and regularity condition where used.
 - For greedy algorithms, state the exchange argument; “it seems optimal” is not a proof.
@@ -389,3 +389,4 @@ Adapt by removing sections that do not carry a distinct learning move. Do not ad
 
 - **2026-11-27 — First calibration pass.** Created from the four pilot comparisons and the `TP-000006` calibration article. Added rules for title-as-contract, contrast teaching, explicit assumptions, and separation of proof from example.
 - **2026-11-27 — Independent review corrections.** Standardized the four proof obligations as initiation, maintenance, termination/progress, and exit implication; corrected the exact merge-sort recurrence and the recursion-tree height wording; separated mathematical induction from program termination; added evidence requirements for the revised drafts, code execution, and repository integrity.
+- **2026-11-27 — Final proof-standard consistency fix.** Corrected the logical relationship: initiation, maintenance, and exit implication establish partial correctness; termination/progress establishes termination; partial correctness plus termination gives total correctness. Rechecked the playbook, checklist, calibration article, and correction record for stale terminology.
