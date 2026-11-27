@@ -75,7 +75,7 @@ The canonical Python block and JSON block for `TP-000014` and `TP-000034` were c
 
 ## 5. Verification actually performed
 
-**Executed:** Python 3.13.18, using the implementations in the revised articles.
+**Executed:** Python 3.13.18. The code blocks were extracted from the revised Markdown files and executed; no code was retyped from memory.
 
 ```text
 TP-000014:
@@ -87,13 +87,14 @@ TP-000014:
   PASS gcd_lcm(-12, 18) = [6, 36]
   extended_gcd(48,18) = (6, -1, 3), identity=True
   extended_gcd(-48,18) = (6, 1, 3), identity=True
+  extended_gcd(48,-18), extended_gcd(0,5): identity=True
 
 TP-000022:
   collision lookup 26 = twenty-six
   duplicate update 10 = TEN
   delete 26 = twenty-six
   missing key -> KeyError
-  after resize: size = 7, capacity = 16, get 45 = k45
+  after resize: size = 7, capacity = 16, get 45 = k45, other entries retrievable
 
 TP-000034:
   reverse_list([]) = []
@@ -102,8 +103,9 @@ TP-000034:
   reverse_list([1, 2, 3, 4, 5]) = [5, 4, 3, 2, 1]
   reverse_list([1, 2, 3, 4]) = [4, 3, 2, 1]
   reverse_list([1, 1, 2]) = [2, 1, 1]
-  merge_sorted([1,3,5], [2,4,6]) = [1, 2, 3, 4, 5, 6]
-  merge_sorted([1,1,2], [1,3]) = [1, 1, 1, 2, 3]
+  merge_sorted([1,2,4], [1,3,4,6]) = [1, 1, 2, 3, 4, 4, 6]
+  merge_sorted([1,1], [1,2,3]) = [1, 1, 1, 2, 3]
+  merge_sorted([], [1,2]) = [1, 2]
 ```
 
 **Static inspection:**
@@ -111,8 +113,9 @@ TP-000034:
 - Source articles and their metadata were read before revision.
 - The canonical code and Lab JSON for `TP-000014` and `TP-000034` were extracted and compared against the source; both matched.
 - Record IDs and module/order metadata were checked in the revised files.
+- The five published files were checked through the GitHub Contents API; their decoded SHA-256 values matched the local files.
+- `dsa_roadmap.html` and `publish/index.html` SHA-256 values were recomputed after the upload and remained unchanged.
 - No application runtime, browser smoke test, or integration check was performed, because these articles are proposals and were not inserted into the app.
-- No repository integrity recheck was performed, because no application file was touched.
 
 ## 6. Files changed and deliberately untouched
 
